@@ -21,6 +21,10 @@
     "og": "bun run scripts/make-og.ts",
     "preview": "bun run --filter web preview"
   },
+  "overrides": {
+    "@emnapi/core": "^1.11.3",
+    "@emnapi/runtime": "^1.11.3"
+  },
   "devDependencies": {
     "@biomejs/biome": "~2.5.15",
     "@pawa-site/config": "workspace:*",

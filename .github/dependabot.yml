@@ -15,9 +15,11 @@ updates:
       # astro check does not support TypeScript 7 yet.
       - dependency-name: typescript
         update-types: [version-update:semver-major]
-      # Biome minors rename rules; stay on the line the installed ultracite preset targets
-      # and bump both together by hand.
+      # Biome minors rename rules, and ultracite minors require a newer Biome; bump the
+      # two together by hand.
       - dependency-name: "@biomejs/biome"
+        update-types: [version-update:semver-minor, version-update:semver-major]
+      - dependency-name: ultracite
         update-types: [version-update:semver-minor, version-update:semver-major]
     groups:
       minor-and-patch:
