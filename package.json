@@ -29,7 +29,7 @@
     "@biomejs/biome": "~2.5.15",
     "@pawa-site/config": "workspace:*",
     "@types/bun": "latest",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "typescript": "catalog:",
     "ultracite": "^8.0.2"
   },
