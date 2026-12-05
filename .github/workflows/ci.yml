@@ -28,7 +28,7 @@ jobs:
       - run: bun run check
       - run: bun run build
 
-  # Dependabot minor/patch PRs are squash-merged once the build passes. A merge made with
+  # Every Dependabot PR, majors included, is squash-merged once the build passes. A merge made with
   # GITHUB_TOKEN does not trigger the push workflows, so the deploy is dispatched explicitly.
   automerge:
     needs: check
@@ -40,12 +40,20 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - id: meta
-        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
-      - if: steps.meta.outputs.update-type != 'version-update:semver-major'
-        env:
+      - env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.html_url }}
+          MERGE_TOKEN: ${{ secrets.DEPENDABOT_MERGE_TOKEN }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
         run: |
+          # GITHUB_TOKEN may not change workflow files, so an Actions update needs the
+          # DEPENDABOT_MERGE_TOKEN Dependabot secret; without it the PR stays open.
+          if [[ $BRANCH == dependabot/github_actions/* ]]; then
+            if [[ -z $MERGE_TOKEN ]]; then
+              echo "::notice::Actions update left open: no DEPENDABOT_MERGE_TOKEN secret"
+              exit 0
+            fi
+            export GH_TOKEN=$MERGE_TOKEN
+          fi
           gh pr merge "$PR" --squash --delete-branch
           gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
