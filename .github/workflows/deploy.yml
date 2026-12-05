@@ -9,7 +9,7 @@ on:
       - "**.md"
       - docs/**
       - tools/**
-      - .github/dependabot.yml
+      - renovate.json
   workflow_dispatch:
 
 permissions:

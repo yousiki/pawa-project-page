@@ -1,0 +1,17 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "packageRules": [
+    {
+      "description": "astro check does not support TypeScript 7 yet.",
+      "matchPackageNames": ["typescript"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "Biome minors rename rules and ultracite minors require a newer Biome, so the two always move together in one PR.",
+      "matchPackageNames": ["@biomejs/biome", "ultracite"],
+      "groupName": "biome and ultracite",
+      "groupSlug": "biome-ultracite"
+    }
+  ]
+}
