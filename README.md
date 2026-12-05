@@ -46,7 +46,7 @@ Wrangler needs `wrangler login` for a local deploy. The Cloudflare account is pi
 
 - `.github/workflows/ci.yml` runs `bun run check` and `bun run build` on every pull request and push to `main`.
 - `.github/workflows/deploy.yml` deploys to Cloudflare on every push to `main` that touches the site (and on manual dispatch). It needs the repository secret `CLOUDFLARE_API_TOKEN`, an API token made from the *Edit Cloudflare Workers* template, scoped to this account and the `siki.moe` zone. Store it as a secret of the `production` environment (a plain repository secret also works).
-- `.github/dependabot.yml` opens grouped dependency PRs every Monday for Bun packages and GitHub Actions. Minor and patch groups are squash-merged by the `automerge` job once CI passes, which then dispatches a deploy. Major updates stay open for review.
+- `.github/dependabot.yml` opens grouped dependency PRs every Monday for Bun packages and GitHub Actions. Every update, majors included, is squash-merged by the `automerge` job once CI passes, which then dispatches a deploy. GitHub Actions updates are merged with the `DEPENDABOT_MERGE_TOKEN` Dependabot secret, since `GITHUB_TOKEN` may not change workflows.
 - Media in R2 are not part of CI; upload them with `bun run media:upload` as before.
 
 ## Content
