@@ -5,7 +5,7 @@
     "": {
       "name": "pawa-site",
       "devDependencies": {
-        "@biomejs/biome": "~2.6.0",
+        "@biomejs/biome": "~2.6.10",
         "@pawa-site/config": "workspace:*",
         "@types/bun": "latest",
         "sharp": "^0.35.6",
