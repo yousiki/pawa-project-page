@@ -101,9 +101,10 @@ for (const group of document.querySelectorAll<HTMLElement>("[data-tabs]")) {
       for (const t of tabs) {
         const selected = t === tab;
         t.setAttribute("aria-selected", String(selected));
-        const panel = document.getElementById(
-          t.getAttribute("aria-controls") ?? ""
-        );
+        const controls = t.getAttribute("aria-controls");
+        const panel = controls
+          ? document.querySelector<HTMLElement>(`#${CSS.escape(controls)}`)
+          : null;
         if (panel) {
           panel.hidden = !selected;
         }
@@ -114,7 +115,7 @@ for (const group of document.querySelectorAll<HTMLElement>("[data-tabs]")) {
 
 // Floating navigation appears once the hero has scrolled away and tracks the current section.
 const nav = document.querySelector<HTMLElement>("[data-nav]");
-const heroSection = document.getElementById("top");
+const heroSection = document.querySelector("#top");
 if (nav && heroSection) {
   new IntersectionObserver(([entry]) => {
     nav.toggleAttribute("data-visible", !entry?.isIntersecting);
@@ -139,7 +140,7 @@ if (nav && heroSection) {
     { rootMargin: "-45% 0px -50% 0px" }
   );
   for (const id of links.keys()) {
-    const section = id ? document.getElementById(id) : null;
+    const section = id ? document.querySelector(`#${CSS.escape(id)}`) : null;
     if (section) {
       spy.observe(section);
     }

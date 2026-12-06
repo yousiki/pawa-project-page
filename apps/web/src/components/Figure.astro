@@ -20,7 +20,7 @@ const full = await getImage({ format: "webp", quality: 90, src });
 <figure class="reveal">
   <button
     aria-label={`Enlarge ${label}`}
-    class="group relative block w-full cursor-zoom-in overflow-hidden rounded-2xl bg-white p-2.5 shadow-[0_1px_2px_rgb(11_13_18/0.04),0_12px_40px_-12px_rgb(11_13_18/0.18)] ring-1 ring-line transition duration-500 ease-out-expo hover:shadow-[0_1px_2px_rgb(11_13_18/0.04),0_24px_60px_-16px_rgb(11_13_18/0.28)] sm:p-5"
+    class="group ring-line ease-out-expo relative block w-full cursor-zoom-in overflow-hidden rounded-2xl bg-white p-2.5 shadow-[0_1px_2px_rgb(11_13_18/0.04),0_12px_40px_-12px_rgb(11_13_18/0.18)] ring-1 transition duration-500 hover:shadow-[0_1px_2px_rgb(11_13_18/0.04),0_24px_60px_-16px_rgb(11_13_18/0.28)] sm:p-5"
     data-zoom={full.src}
     data-zoom-alt={alt}
     type="button"
@@ -37,7 +37,7 @@ const full = await getImage({ format: "webp", quality: 90, src });
       widths={[640, 960, 1280, 1600, 2000].filter((w) => w <= src.width)}
     />
     <span
-      class="absolute top-3 right-3 grid size-8 place-items-center rounded-full bg-ink/70 text-white opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus-visible:opacity-100"
+      class="bg-ink/70 absolute top-3 right-3 grid size-8 place-items-center rounded-full text-white opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus-visible:opacity-100"
     >
       <Icon name="expand" />
     </span>

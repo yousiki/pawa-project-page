@@ -105,12 +105,12 @@ const poster = await heroPoster();
       class="relative z-10 mx-auto -mt-16 grid max-w-6xl gap-4 px-5 sm:px-8 md:grid-cols-3"
     >
       {highlights.map((h) => (
-        <article class="reveal rounded-2xl bg-white p-6 shadow-[0_1px_2px_rgb(11_13_18/0.04),0_20px_50px_-20px_rgb(11_13_18/0.25)] ring-1 ring-line">
-          <div class="mb-4 grid size-10 place-items-center rounded-xl bg-gradient-to-br from-teal to-indigo text-white">
+        <article class="reveal ring-line rounded-2xl bg-white p-6 shadow-[0_1px_2px_rgb(11_13_18/0.04),0_20px_50px_-20px_rgb(11_13_18/0.25)] ring-1">
+          <div class="from-teal to-indigo mb-4 grid size-10 place-items-center rounded-xl bg-gradient-to-br text-white">
             <Icon class="size-5" name={h.icon} />
           </div>
-          <h3 class="mb-2 font-semibold text-lg tracking-tight">{h.title}</h3>
-          <p class="text-[15px] text-muted leading-relaxed">{h.text}</p>
+          <h3 class="mb-2 text-lg font-semibold tracking-tight">{h.title}</h3>
+          <p class="text-muted text-[15px] leading-relaxed">{h.text}</p>
         </article>
       ))}
     </div>
@@ -120,7 +120,7 @@ const poster = await heroPoster();
       id="overview"
       title="Every player's view, <em>and the world around it</em>"
     >
-      <p class="mt-6 max-w-2xl text-lg text-muted leading-relaxed" slot="lead">
+      <p class="text-muted mt-6 max-w-2xl text-lg leading-relaxed" slot="lead">
         From each player's initial POV and panoramic observations and the
         actions of all players, PAWA jointly forecasts every player's POV video
         and world-stabilized panoramic video.
@@ -138,11 +138,11 @@ const poster = await heroPoster();
       </Figure>
 
       <div class="mt-16">
-        <h3 class="reveal mb-5 font-semibold text-2xl tracking-tight">
+        <h3 class="reveal mb-5 text-2xl font-semibold tracking-tight">
           Twelve-second rollouts
         </h3>
         <Player episodes={rollouts} label="PAWA rollouts" />
-        <p class="mt-4 max-w-4xl text-[15px] text-muted leading-relaxed">
+        <p class="text-muted mt-4 max-w-4xl text-[15px] leading-relaxed">
           Gamma-World (Distilled), which has no panoramic output, and PAWA
           (Distilled) with its panoramas below, both sampled with four steps.
           The episodes were selected by comparison with the reference for
@@ -162,7 +162,7 @@ const poster = await heroPoster();
           Abstract
         </h2>
         <div
-          class="reveal max-w-3xl space-y-5 text-[17px] text-ink/85 leading-[1.75]"
+          class="reveal text-ink/85 max-w-3xl space-y-5 text-[17px] leading-[1.75]"
         >
           {abstract.map((p, i) => (
             <p
@@ -183,7 +183,7 @@ const poster = await heroPoster();
       id="dataset"
       title="Scalable, programmable <em>multiplayer capture</em>"
     >
-      <p class="mt-6 max-w-2xl text-lg text-muted leading-relaxed" slot="lead">
+      <p class="text-muted mt-6 max-w-2xl text-lg leading-relaxed" slot="lead">
         PAWA records gameplay on CPUs without graphics clients and renders the
         saved replays offline on GPUs. Each replay yields a player's POV video,
         a world-stabilized equirectangular panorama and aligned actions, and can
@@ -208,7 +208,7 @@ const poster = await heroPoster();
             episodes={[{ label: "64 players", ...clips.observer64 }]}
             label="A session with 64 players"
           />
-          <p class="mt-3 text-sm text-muted">
+          <p class="text-muted mt-3 text-sm">
             A session with 64 players, rendered after capture from a free
             observer camera.
           </p>
@@ -219,7 +219,7 @@ const poster = await heroPoster();
             episodes={[{ label: "128 players", ...clips.observer128 }]}
             label="A session with 128 players"
           />
-          <p class="mt-3 text-sm text-muted">
+          <p class="text-muted mt-3 text-sm">
             An excerpt of a session with 128 players, rendered from a free
             observer camera.
           </p>
@@ -231,7 +231,7 @@ const poster = await heroPoster();
             episodes={[{ label: "POV and panorama", ...clips.povPano }]}
             label="POV and panoramic video of one player"
           />
-          <p class="mt-3 text-sm text-muted">
+          <p class="text-muted mt-3 text-sm">
             The POV video and the world-stabilized panoramic video of one
             player.
           </p>
@@ -241,7 +241,7 @@ const poster = await heroPoster();
             episodes={[{ label: "Relative depth", ...clips.depth }]}
             label="Relative depth in both projections"
           />
-          <p class="mt-3 text-sm text-muted">
+          <p class="text-muted mt-3 text-sm">
             Relative depth rendered in both projections. Depth is not an input
             to the model.
           </p>
@@ -253,12 +253,12 @@ const poster = await heroPoster();
       <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
         <header class="reveal mb-12 max-w-3xl">
           <p
-            class="mb-3 flex items-center gap-3 font-medium text-[13px] text-teal-soft uppercase tracking-[0.18em]"
+            class="text-teal-soft mb-3 flex items-center gap-3 text-[13px] font-medium tracking-[0.18em] uppercase"
           >
-            <span class="h-px w-8 bg-teal-soft/60"></span>Method
+            <span class="bg-teal-soft/60 h-px w-8"></span>Method
           </p>
           <h2
-            class="text-balance font-serif text-4xl leading-[1.05] tracking-tight sm:text-6xl"
+            class="font-serif text-4xl leading-[1.05] tracking-tight text-balance sm:text-6xl"
           >
             Two views of one world,
             <em class="text-gradient">aligned by their rays</em>
@@ -268,11 +268,11 @@ const poster = await heroPoster();
         <div class="mb-14 grid gap-4 md:grid-cols-3">
           {components.map((c) => (
             <article class="reveal rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition hover:border-white/20 hover:bg-white/[0.06]">
-              <p class="mb-5 font-mono text-teal-soft text-xs">{c.step}</p>
-              <h3 class="mb-2 font-semibold text-lg tracking-tight">
+              <p class="text-teal-soft mb-5 font-mono text-xs">{c.step}</p>
+              <h3 class="mb-2 text-lg font-semibold tracking-tight">
                 {c.title}
               </h3>
-              <p class="text-[15px] text-white/60 leading-relaxed">{c.text}</p>
+              <p class="text-[15px] leading-relaxed text-white/60">{c.text}</p>
             </article>
           ))}
         </div>
@@ -297,14 +297,14 @@ const poster = await heroPoster();
         </Figure>
 
         <div class="mt-16">
-          <h3 class="reveal mb-5 font-semibold text-2xl tracking-tight">
+          <h3 class="reveal mb-5 text-2xl font-semibold tracking-tight">
             From causal to distilled
           </h3>
           <Player
             episodes={[{ label: "Stages", ...clips.stages }]}
             label="PAWA training stages on Episode A"
           />
-          <p class="mt-4 max-w-4xl text-[15px] text-white/60 leading-relaxed">
+          <p class="mt-4 max-w-4xl text-[15px] leading-relaxed text-white/60">
             Episode A under three PAWA configurations, namely the causal model
             sampled with four steps, PAWA (Causal) sampled with 35 steps and
             PAWA (Distilled) sampled with four steps, followed by the reference.
@@ -318,7 +318,7 @@ const poster = await heroPoster();
       id="results"
       title="Sharper forecasts, <em>for every player</em>"
     >
-      <p class="mt-6 max-w-2xl text-lg text-muted leading-relaxed" slot="lead">
+      <p class="text-muted mt-6 max-w-2xl text-lg leading-relaxed" slot="lead">
         Each block below begins with a figure from the paper, followed by the
         complete synchronized twelve-second videos from which it is drawn. The
         episode shown in the figure comes first, and the reference appears last
@@ -326,17 +326,17 @@ const poster = await heroPoster();
       </p>
 
       <div
-        class="mb-20 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-line ring-1 ring-line lg:grid-cols-4"
+        class="bg-line ring-line mb-20 grid grid-cols-2 gap-px overflow-hidden rounded-3xl ring-1 lg:grid-cols-4"
       >
         {stats.map((s) => (
           <div class="reveal bg-white p-6 sm:p-8">
-            <p class="tabular font-semibold text-4xl text-gradient-dark tracking-tight sm:text-5xl">
+            <p class="tabular text-gradient-dark text-4xl font-semibold tracking-tight sm:text-5xl">
               {s.value}
             </p>
-            <p class="tabular mt-1 font-medium text-muted text-sm">
+            <p class="tabular text-muted mt-1 text-sm font-medium">
               {s.versus}
             </p>
-            <p class="mt-4 text-[13px] text-muted leading-snug">{s.label}</p>
+            <p class="text-muted mt-4 text-[13px] leading-snug">{s.label}</p>
           </div>
         ))}
       </div>
@@ -363,7 +363,7 @@ const poster = await heroPoster();
               episodes={comparison}
               label="Two-player comparison videos"
             />
-            <p class="mt-4 max-w-4xl text-[15px] text-muted leading-relaxed">
+            <p class="text-muted mt-4 max-w-4xl text-[15px] leading-relaxed">
               All models on the same episode in synchronized playback. Episode A
               is the episode of Figure 4, and Episodes B to E are further
               episodes selected for visible co-players and the absence of
@@ -393,7 +393,7 @@ const poster = await heroPoster();
           </Figure>
           <div class="mt-10">
             <Player episodes={reentry} label="Co-player re-entry videos" />
-            <p class="mt-4 max-w-4xl text-[15px] text-muted leading-relaxed">
+            <p class="text-muted mt-4 max-w-4xl text-[15px] leading-relaxed">
               The complete rollouts of both examples in Figure 5, with the same
               models. The figure follows the left POV of each tile, which
               belongs to player A, and the co-player is player B.
@@ -420,7 +420,7 @@ const poster = await heroPoster();
               episodes={population}
               label="Four to sixteen player videos"
             />
-            <p class="mt-4 max-w-4xl text-[15px] text-muted leading-relaxed">
+            <p class="text-muted mt-4 max-w-4xl text-[15px] leading-relaxed">
               The POV and panoramic videos of every player. The four-player
               video is the episode of Figure 7. The eight- and sixteen-player
               episodes are those with the fewest visible generation errors among
@@ -438,7 +438,7 @@ const poster = await heroPoster();
             Removing the cross-attention
           </h3>
           <p
-            class="reveal mb-8 max-w-3xl text-[17px] text-muted leading-relaxed"
+            class="reveal text-muted mb-8 max-w-3xl text-[17px] leading-relaxed"
           >
             The paper disables all seven ray-aligned cross-attention sites of
             PAWA (Distilled) at inference with the same weights, noise and
@@ -446,7 +446,7 @@ const poster = await heroPoster();
             stream.
           </p>
           <Player episodes={ablation} label="Cross-attention removal videos" />
-          <p class="mt-4 max-w-4xl text-[15px] text-muted leading-relaxed">
+          <p class="text-muted mt-4 max-w-4xl text-[15px] leading-relaxed">
             PAWA (Distilled) with and without its cross-attention sites,
             followed by the reference. The episode letters match the two-player
             comparison.
