@@ -1,7 +1,7 @@
 # PAWA project page
 
 Source of <https://pawa.siki.moe>, the project page of the arXiv version of
-*PAWA: Panoramic Action-conditioned World Modeling for Multiple Agents*.
+_PAWA: Panoramic Action-conditioned World Modeling for Multiple Agents_.
 The paper source lives in [yousiki/pawa-paper](https://github.com/yousiki/pawa-paper) (`arxiv` branch for this version). This repository holds only the page; the anonymous ICLR page is on the `iclr-anonymous` branch.
 
 ## Stack
@@ -45,7 +45,7 @@ Wrangler needs `wrangler login` for a local deploy. The Cloudflare account is pi
 ## CI and deployment
 
 - `.github/workflows/ci.yml` runs `bun run check` and `bun run build` on every pull request and push to `main`.
-- `.github/workflows/deploy.yml` deploys to Cloudflare on every push to `main` that touches the site (and on manual dispatch). It needs the repository secret `CLOUDFLARE_API_TOKEN`, an API token made from the *Edit Cloudflare Workers* template, scoped to this account and the `siki.moe` zone. Store it as a secret of the `production` environment (a plain repository secret also works).
+- `.github/workflows/deploy.yml` deploys to Cloudflare on every push to `main` that touches the site (and on manual dispatch). It needs the repository secret `CLOUDFLARE_API_TOKEN`, an API token made from the _Edit Cloudflare Workers_ template, scoped to this account and the `siki.moe` zone. Store it as a secret of the `production` environment (a plain repository secret also works).
 - Renovate (configured account-wide in `yousiki/renovate-config`, plus `renovate.json` here) opens dependency PRs every morning for Bun packages and GitHub Actions and merges each one once CI passes; the merge to `main` then deploys.
 - Media in R2 are not part of CI; upload them with `bun run media:upload` as before.
 

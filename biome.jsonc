@@ -4,6 +4,13 @@
   "files": {
     "includes": ["!**/dist", "!**/.astro", "!**/.wrangler", "!media"]
   },
+  "linter": {
+    "rules": {
+      // background-clip: text and ::selection work in every browser this site
+      // targets; Baseline lags behind on both.
+      "suspicious": { "useBaseline": "off" }
+    }
+  },
   "overrides": [
     {
       // Astro components and layouts are PascalCase by convention.

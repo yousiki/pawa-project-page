@@ -4,7 +4,7 @@ name: Deploy
 # Needs the repository secret CLOUDFLARE_API_TOKEN (Workers Scripts and Workers Routes edit).
 on:
   push:
-    branches: [main]
+    branches: [ main ]
     paths-ignore:
       - "**.md"
       - docs/**
